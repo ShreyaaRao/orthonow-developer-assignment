@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrthoNow Bengaluru — Same-Week Knee &amp; Back Pain Specialists</title>
+<meta name="description" content="Stop working through the pain. Book a same-week appointment with Bengaluru's orthopedic specialists for knee and back pain. 12 clinics, 60-second booking.">
+
+<!--
+  ============================================================
+  ORTHONOW LANDING PAGE
+  Single-file production build: HTML + CSS + Vanilla JS only.
+  No frameworks, no CDN dependencies, no external fonts.
+  Designed mobile-first, then progressively enhanced for desktop.
+  ============================================================
+-->
+
+<style>
+  /* ==========================================================
+     1. DESIGN TOKENS
+     ========================================================== */
+  :root {
+    /* Color */
+    --ink:        #12302C;   /* deep teal-charcoal — hero bg, headline text on light */
+    --ink-2:      #1D4741;   /* secondary dark surface */
+    --paper:      #F5F6F3;   /* cool off-white page background */
+    --card:       #FFFFFF;   /* card surfaces */
+    --accent:     #E85B3B;   /* coral — primary CTA / urgency */
+    --accent-dark:#C8492D;   /* CTA hover/active */
+    --accent-2:   #2E8B7A;   /* fresh teal-green — checks, secondary icons */
+    --text:       #1A2420;   /* body text */
+    --muted:      #5C6B66;   /* secondary text */
+    --line:       #E1E5E1;   /* hairline borders */
+    --warn-bg:    #FDECE7;   /* soft coral tint for field errors */
+
+    /* Type scale */
+    --font-display: Georgia, 'Times New Roman', 'Noto Serif', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+    /* Layout */
+    --max-width: 1160px;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  /* ==========================================================
+     2. RESET / BASE
+     ========================================================== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  button { font-family: inherit; }
+  h1, h2, h3, h4 { font-family: var(--font-display); margin: 0 0 0.5em; line-height: 1.15; font-weight: 700; }
+  p { margin: 0 0 1em; }
+  .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  /* Visible keyboard focus everywhere — accessibility floor */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* ==========================================================
+     3. HEADER
+     ========================================================== */
+  .site-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .site-header .container { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #fff; text-decoration: none; }
+  .logo svg { flex-shrink: 0; }
+  .header-call {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.85rem; font-weight: 600; color: #fff;
+    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.35);
+    padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+  }
+  .header-call:hover { border-color: #fff; }
+
+  /* ==========================================================
+     4. HERO
+     ========================================================== */
+  .hero {
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+    color: #fff;
+    padding: 40px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #BFE0D6; background: rgba(46,139,122,0.18);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #6FE0B8; animation: pulse-dot 2s ease-in-out infinite; }
+  @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); letter-spacing: -0.01em; }
+  .hero h1 em { font-style: normal; color: #8FE3C7; }
+  .hero-sub { font-size: 1.05rem; color: #D7E4DF; max-width: 46ch; margin-bottom: 24px; }
+
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 700; font-size: 0.98rem;
+    padding: 14px 24px; border-radius: 999px;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    min-height: 48px;
+  }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px -6px rgba(232,91,59,0.6); }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-secondary { background: rgba(255,255,255,0.08); color: #fff; border: 1.5px solid rgba(255,255,255,0.4); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.16); }
+  .btn-block { width: 100%; }
+
+  /* Hero live-availability card — signature element */
+  .availability-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius);
+    padding: 18px;
+    backdrop-filter: blur(6px);
+  }
+  .availability-card .avail-label {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+    color: #9FD8C6; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .avail-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.15); }
+  .avail-row:last-child { border-bottom: none; }
+  .avail-clinic { font-weight: 700; font-size: 0.92rem; }
+  .avail-meta { font-size: 0.78rem; color: #B9CFC8; }
+  .avail-slot { font-size: 0.85rem; font-weight: 700; color: #8FE3C7; white-space: nowrap; }
+
+  .hero-visual { display: flex; justify-content: center; }
+
+  /* ==========================================================
+     5. TRUST STRIP
+     ========================================================== */
+  .trust-strip {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .trust-strip .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    text-align: center;
+  }
+  .trust-stat .num { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--ink); display: block; }
+  .trust-stat .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ==========================================================
+     6. SECTION SHELL
+     ========================================================== */
+  section { padding: 52px 0; }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 36px; }
+  .section-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; display: block; }
+  .section-head h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); color: var(--ink); }
+  .section-head p { color: var(--muted); font-size: 1rem; }
+
+  /* ==========================================================
+     7. BENEFITS
+     ========================================================== */
+  .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .benefit-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; display: flex; gap: 14px; align-items: flex-start;
+  }
+  .benefit-icon {
+    flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px;
+    background: #EAF4F1; display: flex; align-items: center; justify-content: center;
+  }
+  .benefit-card h3 { font-size: 1.02rem; color: var(--ink); margin-bottom: 4px; }
+  .benefit-card p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+
+  /* ==========================================================
+     8. DOCTOR CREDIBILITY
+     ========================================================== */
+  .doctor-section { background: var(--card); }
+  .doctor-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+  .doctor-portrait {
+    width: 100%; max-width: 280px; margin: 0 auto;
+    aspect-ratio: 1; border-radius: var(--radius); background: linear-gradient(160deg, #DCEAE6, #B8CCC3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .doctor-credentials { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+  .doctor-credentials li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; color: var(--text); }
+  .doctor-credentials svg { flex-shrink: 0; margin-top: 2px; }
+
+  /* ==========================================================
+     9. STATS BAND
+     ========================================================== */
+  .stats-band { background: var(--ink); color: #fff; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; text-align: center; }
+  .stats-grid .num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: #8FE3C7; display: block; }
+  .stats-grid .label { font-size: 0.8rem; color: #C8D8D2; margin-top: 4px; }
+
+  /* ==========================================================
+     10. TESTIMONIALS
+     ========================================================== */
+  .testimonial-track { position: relative; }
+  .testimonial-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; display: none;
+  }
+  .testimonial-card.is-active { display: block; animation: fade-in 0.35s ease; }
+  @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .testimonial-quote { font-family: var(--font-display); font-size: 1.12rem; color: var(--ink); font-style: italic; margin-bottom: 16px; }
+  .testimonial-person { display: flex; align-items: center; gap: 10px; }
+  .testimonial-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-2); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; }
+  .testimonial-name { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+  .testimonial-meta { font-size: 0.78rem; color: var(--muted); }
+  .testimonial-nav { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .testimonial-nav button {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--line); border: none; padding: 0; cursor: pointer;
+  }
+  .testimonial-nav button.is-active { background: var(--accent-2); width: 22px; border-radius: 5px; }
+
+  /* ==========================================================
+     11. BOOKING FORM
+     ========================================================== */
+  .booking-section { background: var(--card); }
+  .booking-wrap {
+    max-width: 480px; margin: 0 auto; background: var(--paper);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px;
+  }
+  .form-field { margin-bottom: 18px; }
+  .form-field label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .form-field input,
+  .form-field select {
+    width: 100%; padding: 13px 14px; font-size: 1rem; font-family: inherit;
+    border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+    background: #fff; color: var(--text);
+  }
+  .form-field input:focus, .form-field select:focus { border-color: var(--accent-2); }
+  .form-field.has-error input,
+  .form-field.has-error select { border-color: var(--accent); background: var(--warn-bg); }
+  .field-error {
+    display: none; font-size: 0.78rem; color: var(--accent-dark); margin-top: 5px; font-weight: 600;
+  }
+  .form-field.has-error .field-error { display: block; }
+  .form-hint { font-size: 0.78rem; color: var(--muted); margin-top: 5px; }
+  .form-disclaimer { font-size: 0.76rem; color: var(--muted); text-align: center; margin-top: 14px; }
+
+  /* Thank-you state */
+  .thankyou-state { display: none; text-align: center; padding: 20px 4px; }
+  .thankyou-state.is-visible { display: block; animation: fade-in 0.4s ease; }
+  .thankyou-icon { width: 64px; height: 64px; margin: 0 auto 16px; }
+  .thankyou-state h3 { color: var(--ink); font-size: 1.35rem; }
+  .thankyou-state p { color: var(--muted); font-size: 0.95rem; }
+  .booking-form.is-hidden { display: none; }
+
+  /* ==========================================================
+     12. FAQ / FOOTER
+     ========================================================== */
+  .footer { background: var(--ink); color: #C8D8D2; padding: 40px 0 100px; font-size: 0.85rem; }
+  .footer .container { display: flex; flex-direction: column; gap: 10px; }
+  .footer a { color: #fff; text-decoration: underline; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); margin-top: 20px; padding-top: 16px; font-size: 0.75rem; color: #8FA39C; }
+
+  /* ==========================================================
+     13. STICKY MOBILE CTA
+     ========================================================== */
+  .sticky-cta {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: #fff; border-top: 1px solid var(--line);
+    padding: 10px 16px; padding-bottom: max(10px, env(safe-area-inset-bottom));
+    display: flex; gap: 10px; box-shadow: 0 -6px 20px -8px rgba(0,0,0,0.15);
+  }
+  .sticky-cta .btn { flex: 1; padding: 13px 10px; font-size: 0.9rem; }
+  .sticky-cta .btn-call { background: var(--ink); color: #fff; }
+
+  /* ==========================================================
+     14. RESPONSIVE — TABLET / DESKTOP (mobile-first upscale)
+     ========================================================== */
+  @media (min-width: 640px) {
+    .trust-strip .container { grid-template-columns: repeat(4, 1fr); }
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (min-width: 900px) {
+    .hero .container { grid-template-columns: 1.1fr 0.9fr; }
+    .doctor-grid { grid-template-columns: 280px 1fr; }
+    .sticky-cta { display: none; } /* desktop has header CTA + inline form, sticky bar is mobile-only per spec */
+  }
+
+  @media (min-width: 1024px) {
+    .benefits-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header">
+  <div class="container">
+    <a href="#top" class="logo" aria-label="OrthoNow home">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <circle cx="13" cy="13" r="12" stroke="#8FE3C7" stroke-width="2"/>
+        <path d="M8 13h4l1.5-4 3 8L18 13h1" stroke="#8FE3C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      OrthoNow
+    </a>
+    <a href="tel:+918041234567" class="header-call" data-cta-location="header" aria-label="Call OrthoNow now">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.4c0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z" fill="#fff"/></svg>
+      Call Now
+    </a>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<main id="top">
+<section class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <span class="hero-eyebrow"><span class="dot"></span> 12 clinics across Bengaluru · Same-week slots</span>
+      <h1>Knee or back pain slowing down your workweek? <em>See a specialist in 3 days, not 3 months.</em></h1>
+      <p class="hero-sub">OrthoNow connects working professionals in Bengaluru with orthopedic specialists for fast, no-surgery-first treatment plans — built around your job, not a hospital's waitlist.</p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn btn-primary book-now-btn" data-cta-location="hero">
+          Book Free Consultation
+        </a>
+        <a href="tel:+918041234567" class="btn btn-secondary" data-cta-location="hero">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.4c0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z" fill="#fff"/></svg>
+          Call a Clinic
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Signature element: live-style availability widget, ties directly to the "urgent care" positioning -->
+      <div class="availability-card" role="status" aria-live="polite">
+        <span class="avail-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#8FE3C7" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#8FE3C7" stroke-width="2" stroke-linecap="round"/></svg>
+          Next available slots
+        </span>
+        <div id="availability-list">
+          <!-- populated by JS, static fallback below for no-JS -->
+          <div class="avail-row">
+            <div>
+              <div class="avail-clinic">Indiranagar Clinic</div>
+              <div class="avail-meta">Dr. Anika Rao · Knee Pain</div>
+            </div>
+            <div class="avail-slot">Today, 5:30 PM</div>
+          </div>
+          <div class="avail-row">
+            <div>
+              <div class="avail-clinic">Koramangala Clinic</div>
+              <div class="avail-meta">Dr. Vikram Shetty · Back Pain</div>
+            </div>
+            <div class="avail-slot">Tomorrow, 10:00 AM</div>
+          </div>
+          <div class="avail-row">
+            <div>
+              <div class="avail-clinic">Whitefield Clinic</div>
+              <div class="avail-meta">Dr. Anika Rao · Knee Pain</div>
+            </div>
+            <div class="avail-slot">Tomorrow, 2:15 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRUST STRIP
+     ============================================================ -->
+<section class="trust-strip" aria-label="Why patients trust OrthoNow" style="padding:18px 0;">
+  <div class="container">
+    <div class="trust-stat"><span class="num">12</span><span class="label">Clinics in Bengaluru</span></div>
+    <div class="trust-stat"><span class="num">18+ yrs</span><span class="label">Avg. Specialist Experience</span></div>
+    <div class="trust-stat"><span class="num">4.8★</span><span class="label">Patient Rating</span></div>
+    <div class="trust-stat"><span class="num">9,400+</span><span class="label">Patients Treated</span></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BENEFITS
+     ============================================================ -->
+<section aria-labelledby="benefits-heading">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Why OrthoNow</span>
+      <h2 id="benefits-heading">Built for people who can't take a week off work</h2>
+      <p>Every part of the OrthoNow visit is designed around getting you back to your desk, your gym, or your commute — faster.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2" stroke="#2E8B7A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#2E8B7A" stroke-width="2"/></svg></div>
+        <div><h3>Same-week appointments</h3><p>No 6-week hospital queue. Most patients are seen within 3 working days of booking.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12h4l2-7 4 14 2-7h4" stroke="#2E8B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h3>Non-surgical first</h3><p>Our specialists exhaust physiotherapy, injections, and movement correction before recommending surgery.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#2E8B7A" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="#2E8B7A" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h3>12 clinics near you</h3><p>Indiranagar, Koramangala, Whitefield, HSR, and 8 more locations across Bengaluru.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" stroke="#2E8B7A" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div><h3>Evening &amp; weekend slots</h3><p>Clinics open till 8 PM on weekdays and half-day Saturdays, built around office hours.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5.5L20 9l-4.2 3.9L17 19l-5-3-5 3 1.2-6.1L4 9l5.5-.5L12 3z" stroke="#2E8B7A" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div><h3>18+ years, on average</h3><p>Every OrthoNow specialist has treated 5,000+ orthopedic cases before joining our panel.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 11l6 6L20 6" stroke="#2E8B7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h3>Free first consultation</h3><p>Get a diagnosis and a treatment roadmap before you spend a rupee on procedures.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DOCTOR CREDIBILITY
+     ============================================================ -->
+<section class="doctor-section" aria-labelledby="doctor-heading">
+  <div class="container">
+    <div class="doctor-grid">
+      <div class="doctor-portrait" aria-hidden="true">
+        <svg width="90" height="90" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#12302C" stroke-width="1.6"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="#12302C" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <span class="section-eyebrow">Meet the panel</span>
+        <h2 id="doctor-heading">Led by specialists, not general physicians</h2>
+        <p style="color:var(--muted)">Dr. Anika Rao, MS Ortho, and Dr. Vikram Shetty, DNB Ortho, head OrthoNow's clinical panel. Every consultation is with a fellowship-trained orthopedic specialist — never a generalist standing in.</p>
+        <ul class="doctor-credentials">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#2E8B7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> MS/DNB Orthopedics, minimum 12 years post-qualification experience</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#2E8B7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Fellowship training in sports injury and spine care</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#2E8B7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Registered with the Karnataka Medical Council</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#2E8B7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Average patient rating of 4.8/5 across 9,400+ visits</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS BAND
+     ============================================================ -->
+<section class="stats-band" aria-label="OrthoNow in numbers">
+  <div class="container">
+    <div class="stats-grid">
+      <div><span class="num">12</span><span class="label">Clinics</span></div>
+      <div><span class="num">9,400+</span><span class="label">Patients treated</span></div>
+      <div><span class="num">87%</span><span class="label">Avoided surgery</span></div>
+      <div><span class="num">3 days</span><span class="label">Avg. wait time</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section aria-labelledby="testimonial-heading">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Patient stories</span>
+      <h2 id="testimonial-heading">People with jobs like yours, back on their feet</h2>
+    </div>
+    <div class="testimonial-track">
+      <div class="testimonial-card is-active" data-index="0">
+        <p class="testimonial-quote">"Eleven-hour days at my desk had wrecked my lower back. OrthoNow got me in within two days and I was doing physio by the weekend — no surgery talk at all."</p>
+        <div class="testimonial-person">
+          <div class="testimonial-avatar">RM</div>
+          <div><div class="testimonial-name">Rohit M.</div><div class="testimonial-meta">Product Manager, 34 · Koramangala Clinic</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-index="1">
+        <p class="testimonial-quote">"I'd been putting off my knee pain for a year because I assumed it meant surgery. Dr. Rao built a non-surgical plan I could follow around my work travel."</p>
+        <div class="testimonial-person">
+          <div class="testimonial-avatar">SK</div>
+          <div><div class="testimonial-name">Sunita K.</div><div class="testimonial-meta">Sales Director, 41 · Indiranagar Clinic</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-index="2">
+        <p class="testimonial-quote">"Booked an evening slot after work, saw a specialist the same week, and had an actual plan instead of just painkillers. That's the whole reason I'd recommend OrthoNow."</p>
+        <div class="testimonial-person">
+          <div class="testimonial-avatar">AJ</div>
+          <div><div class="testimonial-name">Arjun J.</div><div class="testimonial-meta">Software Engineer, 29 · Whitefield Clinic</div></div>
+        </div>
+      </div>
+      <div class="testimonial-nav" role="tablist" aria-label="Choose testimonial">
+        <button type="button" class="is-active" data-target="0" aria-label="Show testimonial 1"></button>
+        <button type="button" data-target="1" aria-label="Show testimonial 2"></button>
+        <button type="button" data-target="2" aria-label="Show testimonial 3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BOOKING FORM
+     ============================================================ -->
+<section class="booking-section" id="booking" aria-labelledby="booking-heading">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Free consultation</span>
+      <h2 id="booking-heading">Tell us where it hurts — we'll take it from there</h2>
+      <p>Takes under a minute. A clinic coordinator will call you to confirm your slot.</p>
+    </div>
+
+    <div class="booking-wrap">
+      <!-- FORM -->
+      <form id="consultation-form" class="booking-form" novalidate>
+        <div class="form-field" id="field-name">
+          <label for="patient_name">Full name</label>
+          <input type="text" id="patient_name" name="patient_name" autocomplete="name" placeholder="e.g. Priya Nair" aria-describedby="err-name">
+          <p class="field-error" id="err-name">Please enter your full name.</p>
+        </div>
+
+        <div class="form-field" id="field-phone">
+          <label for="phone">Mobile number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number" aria-describedby="err-phone">
+          <p class="field-error" id="err-phone">Enter a valid 10-digit Indian mobile number.</p>
+        </div>
+
+        <div class="form-field" id="field-clinic">
+          <label for="clinic_preference">Preferred clinic</label>
+          <select id="clinic_preference" name="clinic_preference" aria-describedby="err-clinic">
+            <option value="">Select a clinic</option>
+            <option value="Indiranagar">Indiranagar</option>
+            <option value="Koramangala">Koramangala</option>
+            <option value="Whitefield">Whitefield</option>
+            <option value="HSR Layout">HSR Layout</option>
+            <option value="Jayanagar">Jayanagar</option>
+            <option value="Marathahalli">Marathahalli</option>
+            <option value="No preference / nearest available">No preference / nearest available</option>
+          </select>
+          <p class="field-error" id="err-clinic">Please select a clinic preference.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block book-now-btn" data-cta-location="booking_form">
+          Book Free Consultation
+        </button>
+        <p class="form-disclaimer">By submitting, you agree to be contacted by OrthoNow via call/WhatsApp to confirm your appointment.</p>
+      </form>
+
+      <!-- THANK YOU STATE (no reload) -->
+      <div class="thankyou-state" id="thankyou-state" role="status" aria-live="polite">
+        <svg class="thankyou-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#EAF4F1"/>
+          <path d="M20 33l8 8 16-18" stroke="#2E8B7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 id="thankyou-name-heading">You're booked in, <span id="thankyou-name"></span>.</h3>
+        <p>A clinic coordinator will call <strong id="thankyou-phone"></strong> within 30 minutes to confirm your slot at <strong id="thankyou-clinic"></strong>.</p>
+        <button type="button" class="btn btn-secondary" id="thankyou-reset" style="background:var(--ink);margin-top:8px;">Book another consultation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="logo" style="margin-bottom:4px;">
+      <svg width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="12" stroke="#8FE3C7" stroke-width="2"/></svg>
+      OrthoNow
+    </div>
+    <p>12 orthopedic clinics across Bengaluru. Same-week appointments for knee and back pain.</p>
+    <p><a href="tel:+918041234567">+91 80 4123 4567</a> &nbsp;·&nbsp; <a href="https://wa.me/918041234567" target="_blank" rel="noopener">WhatsApp us</a></p>
+    <div class="footer-bottom">&copy; 2026 OrthoNow Health Pvt. Ltd. This page is a hiring-assignment demo build — no real medical services are booked through this form.</div>
+  </div>
+</footer>
+</main>
+
+<!-- ============================================================
+     STICKY MOBILE CTA (mobile only, hidden ≥900px via CSS)
+     ============================================================ -->
+<div class="sticky-cta" id="sticky-cta">
+  <a href="tel:+918041234567" class="btn btn-call" data-cta-location="sticky_bar">Call Now</a>
+  <a href="#booking" class="btn btn-primary book-now-btn" data-cta-location="sticky_bar">Book Appointment</a>
+</div>
+
+<script>
+/* ============================================================
+   ORTHONOW LANDING PAGE — VANILLA JS
+   Sections:
+   1. dataLayer bootstrap
+   2. Live availability widget (hero signature element)
+   3. Testimonial carousel
+   4. Booking form validation + submission + thank-you state
+   5. CTA click helper logging (console demonstration only)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     1. dataLayer bootstrap
+     GTM snippet would normally sit in <head>; dataLayer array
+     is initialized here so the page works standalone without
+     a live GTM container attached, per assignment scope.
+     --------------------------------------------------------- */
+  window.dataLayer = window.dataLayer || [];
+
+  /* ---------------------------------------------------------
+     2. Live availability widget
+     Rotates through a small set of realistic slot entries to
+     reinforce the "same-week" positioning. Purely presentational
+     — does not fabricate real-time backend data.
+     --------------------------------------------------------- */
+  var availabilityData = [
+    [
+      { clinic: 'Indiranagar Clinic', meta: 'Dr. Anika Rao · Knee Pain', slot: 'Today, 5:30 PM' },
+      { clinic: 'Koramangala Clinic', meta: 'Dr. Vikram Shetty · Back Pain', slot: 'Tomorrow, 10:00 AM' },
+      { clinic: 'Whitefield Clinic', meta: 'Dr. Anika Rao · Knee Pain', slot: 'Tomorrow, 2:15 PM' }
+    ],
+    [
+      { clinic: 'HSR Layout Clinic', meta: 'Dr. Vikram Shetty · Back Pain', slot: 'Today, 6:45 PM' },
+      { clinic: 'Jayanagar Clinic', meta: 'Dr. Anika Rao · Knee Pain', slot: 'Tomorrow, 9:30 AM' },
+      { clinic: 'Marathahalli Clinic', meta: 'Dr. Vikram Shetty · Back Pain', slot: 'Tomorrow, 4:00 PM' }
+    ]
+  ];
+
+  function renderAvailability(setIndex) {
+    var list = document.getElementById('availability-list');
+    if (!list) return;
+    var rows = availabilityData[setIndex];
+    list.innerHTML = rows.map(function (row) {
+      return '<div class="avail-row">' +
+        '<div><div class="avail-clinic">' + row.clinic + '</div>' +
+        '<div class="avail-meta">' + row.meta + '</div></div>' +
+        '<div class="avail-slot">' + row.slot + '</div></div>';
+    }).join('');
+  }
+
+  var availSetIndex = 0;
+  renderAvailability(availSetIndex);
+  // Rotate every 8s to feel "live" without hammering the DOM or a timer that never clears.
+  var availInterval = setInterval(function () {
+    availSetIndex = (availSetIndex + 1) % availabilityData.length;
+    renderAvailability(availSetIndex);
+  }, 8000);
+
+  /* ---------------------------------------------------------
+     3. Testimonial carousel — simple, dependency-free
+     --------------------------------------------------------- */
+  var testimonialCards = document.querySelectorAll('.testimonial-card');
+  var testimonialButtons = document.querySelectorAll('.testimonial-nav button');
+
+  function showTestimonial(index) {
+    testimonialCards.forEach(function (card, i) {
+      card.classList.toggle('is-active', i === index);
+    });
+    testimonialButtons.forEach(function (btn, i) {
+      btn.classList.toggle('is-active', i === index);
+    });
+  }
+
+  testimonialButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = parseInt(btn.getAttribute('data-target'), 10);
+      showTestimonial(target);
+
+      // Engagement tracking: fires only on explicit user interaction with the carousel.
+      window.dataLayer.push({
+        event: 'testimonial_interaction',
+        testimonial_id: target,
+        interaction_type: 'nav_click'
+      });
+    });
+  });
+
+  /* ---------------------------------------------------------
+     4. Booking form: validation, submission, thank-you state
+     --------------------------------------------------------- */
+  var form = document.getElementById('consultation-form');
+  var thankYouState = document.getElementById('thankyou-state');
+
+  var PHONE_REGEX = /^[6-9]\d{9}$/; // Indian mobile number format
+
+  function setFieldError(fieldId, hasError) {
+    var field = document.getElementById(fieldId);
+    if (field) field.classList.toggle('has-error', hasError);
+  }
+
+  function validateForm(data) {
+    var errors = [];
+
+    if (!data.patient_name || data.patient_name.trim().length < 2) {
+      errors.push({ field: 'field-name', key: 'patient_name', message: 'Name is required (min 2 characters).' });
+    }
+    if (!PHONE_REGEX.test(data.phone.trim())) {
+      errors.push({ field: 'field-phone', key: 'phone', message: 'Invalid 10-digit mobile number.' });
+    }
+    if (!data.clinic_preference) {
+      errors.push({ field: 'field-clinic', key: 'clinic_preference', message: 'Clinic preference is required.' });
+    }
+    return errors;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    // Clear previous error states before re-validating
+    ['field-name', 'field-phone', 'field-clinic'].forEach(function (id) {
+      setFieldError(id, false);
+    });
+
+    var formData = {
+      patient_name: document.getElementById('patient_name').value,
+      phone: document.getElementById('phone').value,
+      clinic_preference: document.getElementById('clinic_preference').value
+    };
+
+    var errors = validateForm(formData);
+
+    if (errors.length > 0) {
+      errors.forEach(function (err) {
+        setFieldError(err.field, true);
+
+        // Push a validation-error event per field (mirrors GTM schema in Task 1)
+        window.dataLayer.push({
+          event: 'booking_validation_error',
+          error_field: err.key,
+          error_type: 'invalid_or_missing',
+          form_location: 'landing_page_consultation_form'
+        });
+      });
+
+      // Move focus to the first invalid field for accessibility
+      var firstErrorField = document.querySelector('.has-error input, .has-error select');
+      if (firstErrorField) firstErrorField.focus();
+      return;
+    }
+
+    // --- Successful validation: simulate submission ---
+    // In production this would be a fetch() call to the backend API
+    // (see Task 3 — Integration Architecture) before firing the
+    // conversion event. Here we fire immediately since there is no
+    // live backend attached to this standalone assignment build.
+
+    submitConsultationForm(formData);
+  });
+
+  function submitConsultationForm(formData) {
+    // ---- GTM Integration: fires ONLY on successful submission ----
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'consultation_form_submitted',
+      lead_source: 'Google Ads',
+      clinic_preference: formData.clinic_preference,
+      patient_name: formData.patient_name,
+      phone: formData.phone
+    });
+
+    // Demonstration only: log to console so the event is visible during review/Loom walkthrough.
+    console.log('%c[dataLayer push]', 'color:#2E8B7A;font-weight:bold;', window.dataLayer[window.dataLayer.length - 1]);
+
+    // Swap form for thank-you state, no page reload
+    document.getElementById('thankyou-name').textContent = formData.patient_name.split(' ')[0];
+    document.getElementById('thankyou-phone').textContent = formData.phone;
+    document.getElementById('thankyou-clinic').textContent = formData.clinic_preference;
+
+    form.classList.add('is-hidden');
+    thankYouState.classList.add('is-visible');
+    thankYouState.setAttribute('tabindex', '-1');
+    thankYouState.focus();
+  }
+
+  document.getElementById('thankyou-reset').addEventListener('click', function () {
+    form.reset();
+    form.classList.remove('is-hidden');
+    thankYouState.classList.remove('is-visible');
+    ['field-name', 'field-phone', 'field-clinic'].forEach(function (id) { setFieldError(id, false); });
+    document.getElementById('patient_name').focus();
+  });
+
+  /* ---------------------------------------------------------
+     5. CTA click logging (Call / WhatsApp / Book Now)
+     These correspond 1:1 to the GTM triggers documented in
+     Task 1 (Click - Just Links on tel:/wa.me, Click - All
+     Elements on .book-now-btn). Logged here for demonstration
+     since no live GTM container is attached to this file.
+     --------------------------------------------------------- */
+  document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      console.log('%c[GTM would fire] call_click', 'color:#E85B3B;font-weight:bold;', {
+        cta_location: el.getAttribute('data-cta-location') || 'unspecified'
+      });
+    });
+  });
+
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      console.log('%c[GTM would fire] whatsapp_click', 'color:#2E8B7A;font-weight:bold;', {
+        cta_location: el.getAttribute('data-cta-location') || 'unspecified'
+      });
+    });
+  });
+
+  document.querySelectorAll('.book-now-btn').forEach(function (el) {
+    el.addEventListener('click', function () {
+      console.log('%c[GTM would fire] book_now_click', 'color:#12302C;font-weight:bold;', {
+        cta_location: el.getAttribute('data-cta-location') || 'unspecified'
+      });
+    });
+  });
+
+  // Clean up the availability rotation interval if the page is being unloaded,
+  // avoiding a dangling timer — good practice even on a single-page static file.
+  window.addEventListener('pagehide', function () {
+    clearInterval(availInterval);
+  });
+
+})();
+</script>
+</body>
+</html>
